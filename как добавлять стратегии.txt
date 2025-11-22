@@ -1,0 +1,28 @@
+1. создаем новую стратегию например ema_scalp_strategy.py
+2. обновляем фабрику
+# strategy_factory.py
+
+from config import STRATEGIES
+from strategy import HunterStrategy # Импортируем старую стратегию
+from ema_scalp_strategy import EMAScalpStrategy # <--- Добавляем импорт новой стратегии
+
+и добавляем 
+
+    if strategy_class_name == 'HunterStrategy':
+        return HunterStrategy()
+    elif strategy_class_name == 'EMAScalpStrategy': # <--- Добавляем новую проверку
+        return EMAScalpStrategy()
+
+3. 3. Обновляем config.py
+Добавьте новую стратегию в словарь STRATEGIES.
+
+# Словарь доступных стратегий
+STRATEGIES = {
+    'hunter': 'HunterStrategy',
+    'ema_scalp': 'EMAScalpStrategy' # <--- Добавляем новое имя и класс
+}
+
+и в STRATEGY_MAGIC_NUMBERS = { так же добавляем новый номер
+
+4. тестируем
+python main.py --backtest --days 10 --tf H1 --strategy ema_scalp
